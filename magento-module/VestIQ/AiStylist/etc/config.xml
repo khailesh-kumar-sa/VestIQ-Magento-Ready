@@ -1,0 +1,17 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Store:etc/config.xsd">
+    <default>
+        <vestiq_aistylist>
+            <general>
+                <enabled>1</enabled>
+                <service_url>http://127.0.0.1:8000</service_url>
+                <shared_secret backend_model="Magento\Config\Model\Config\Backend\Encrypted"/>
+                <auto_sync_on_save>1</auto_sync_on_save>
+                <enable_pdp_button>1</enable_pdp_button>
+                <enable_floating_stylist>1</enable_floating_stylist>
+                <timeout_seconds>90</timeout_seconds>
+            </general>
+        </vestiq_aistylist>
+    </default>
+</config>

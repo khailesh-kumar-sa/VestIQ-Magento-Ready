@@ -1,0 +1,46 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Config:etc/system_file.xsd">
+    <system>
+        <tab id="vestiq" translate="label" sortOrder="350">
+            <label>VESTIQ AI</label>
+        </tab>
+        <section id="vestiq_aistylist" translate="label" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1">
+            <label>AI Stylist &amp; Virtual Try-On</label>
+            <tab>vestiq</tab>
+            <resource>VestIQ_AiStylist::config</resource>
+            <group id="general" translate="label" type="text" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1">
+                <label>VESTIQ Plugin Connection &amp; Storefront Settings</label>
+                <field id="enabled" translate="label" type="select" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Enable VESTIQ AI Plugin</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                </field>
+                <field id="service_url" translate="label comment" type="text" sortOrder="20" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>VESTIQ AI Engine URL</label>
+                    <comment>Base URL of your VESTIQ microservice (e.g. http://127.0.0.1:8000).</comment>
+                </field>
+                <field id="shared_secret" translate="label comment" type="obscure" sortOrder="30" showInDefault="1" showInWebsite="1" showInStore="0">
+                    <label>Plugin Shared Secret (X-VestIQ-Plugin-Key)</label>
+                    <backend_model>Magento\Config\Model\Config\Backend\Encrypted</backend_model>
+                    <comment>Must match PLUGIN_SHARED_SECRET in VESTIQ backend .env. Never exposed to browser JavaScript.</comment>
+                </field>
+                <field id="auto_sync_on_save" translate="label comment" type="select" sortOrder="40" showInDefault="1" showInWebsite="1" showInStore="0">
+                    <label>Real-time Catalog Sync on Product Save/Delete</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                    <comment>Automatically pushes Magento catalog_product_save_after and delete events to VESTIQ.</comment>
+                </field>
+                <field id="enable_pdp_button" translate="label" type="select" sortOrder="50" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Show "Try On &amp; Size AI" on Product Detail Page</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                </field>
+                <field id="enable_floating_stylist" translate="label" type="select" sortOrder="60" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Show Floating AI Stylist Launcher Across Storefront</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                </field>
+                <field id="timeout_seconds" translate="label" type="text" sortOrder="70" showInDefault="1" showInWebsite="0" showInStore="0">
+                    <label>Proxy Request Timeout (Seconds)</label>
+                </field>
+            </group>
+        </section>
+    </system>
+</config>

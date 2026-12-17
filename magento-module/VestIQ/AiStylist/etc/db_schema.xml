@@ -1,0 +1,18 @@
+<?xml version="1.0"?>
+<schema xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:Setup/Declaration/Schema/etc/schema.xsd">
+    <table name="vestiq_sync_log" resource="default" engine="innodb" comment="VESTIQ Catalog Sync &amp; Try-On Audit Log">
+        <column xsi:type="int" name="entity_id" unsigned="true" nullable="false" identity="true" comment="Log ID"/>
+        <column xsi:type="varchar" name="sku" nullable="true" length="64" comment="Magento Product SKU"/>
+        <column xsi:type="varchar" name="event_type" nullable="false" length="48" comment="sync|save|delete"/>
+        <column xsi:type="varchar" name="status" nullable="false" length="24" default="pending" comment="synced|failed|deleted"/>
+        <column xsi:type="text" name="detail" nullable="true" comment="Response summary or error"/>
+        <column xsi:type="timestamp" name="created_at" nullable="false" default="CURRENT_TIMESTAMP" comment="Created At"/>
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="entity_id"/>
+        </constraint>
+        <index referenceId="VESTIQ_SYNC_LOG_SKU" indexType="btree">
+            <column name="sku"/>
+        </index>
+    </table>
+</schema>

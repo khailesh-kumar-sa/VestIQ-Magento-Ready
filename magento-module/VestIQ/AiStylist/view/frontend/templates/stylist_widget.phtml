@@ -1,0 +1,54 @@
+<?php
+/** @var \VestIQ\AiStylist\Block\StylistWidget $block */
+if (!$block->isPluginEnabled()) {
+    return;
+}
+$isPdp = $block->isPdpButtonEnabled();
+$isFloating = $block->isFloatingEnabled();
+if (!$isPdp && !$isFloating) {
+    return;
+}
+$mountId = $isPdp ? 'vestiq-magento-pdp-mount' : 'vestiq-magento-floating-mount';
+?>
+<link rel="stylesheet" type="text/css" href="<?= $block->escapeUrl($block->getWidgetStyleUrl()) ?>"/>
+<div id="<?= $block->escapeHtmlAttr($mountId) ?>"></div>
+<script>
+(function() {
+    var cfg = <?= /* @noEscape */ $block->getWidgetConfigJson() ?>;
+    cfg.mountSelector = '#<?= $block->escapeJs($mountId) ?>';
+    cfg.onAddToCart = function(_product, sizeLabel) {
+        try {
+            var swatches = document.querySelectorAll('#product_addtocart_form .swatch-option.text');
+            for (var i = 0; i < swatches.length; i++) {
+                if ((swatches[i].textContent || '').trim().toUpperCase() === String(sizeLabel || '').toUpperCase()) {
+                    swatches[i].click();
+                    break;
+                }
+            }
+            var addBtn = document.getElementById('product-addtocart-button');
+            if (addBtn) {
+                addBtn.click();
+            }
+        } catch (_e) {}
+    };
+
+    function mountWidget() {
+        if (window.VestIQWidget && typeof window.VestIQWidget.mount === 'function') {
+            window.VestIQWidget.mount(cfg);
+        }
+    }
+
+    if (window.VestIQWidget) {
+        mountWidget();
+    } else if (!document.getElementById('vestiq-widget-sdk')) {
+        var script = document.createElement('script');
+        script.id = 'vestiq-widget-sdk';
+        script.src = '<?= $block->escapeJs($block->getWidgetScriptUrl()) ?>';
+        script.async = true;
+        script.onload = mountWidget;
+        document.head.appendChild(script);
+    } else {
+        window.addEventListener('vestiq:sdk-ready', mountWidget, { once: true });
+    }
+})();
+</script>

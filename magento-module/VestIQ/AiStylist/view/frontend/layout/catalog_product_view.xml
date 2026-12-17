@@ -1,0 +1,16 @@
+<?xml version="1.0"?>
+<page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
+    <body>
+        <referenceContainer name="product.info.main">
+            <block class="VestIQ\AiStylist\Block\StylistWidget"
+                   name="vestiq.aistylist.pdp"
+                   template="VestIQ_AiStylist::stylist_widget.phtml"
+                   after="product.info.addtocart">
+                <arguments>
+                    <argument name="pdp_mode" xsi:type="boolean">true</argument>
+                </arguments>
+            </block>
+        </referenceContainer>
+    </body>
+</page>
